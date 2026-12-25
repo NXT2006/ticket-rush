@@ -10,7 +10,8 @@ router = APIRouter()
 async def health(db: AsyncSession = Depends(get_db)):
     try:    # Try/Except returning 503; shouldn't always return status ok
         await db.execute(text("SELECT 1"))
-    except Exception:
+    except Exception as e:
+        print(repr(e))
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail="Database unavailable"
