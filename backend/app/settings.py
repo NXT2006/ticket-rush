@@ -12,7 +12,7 @@ class Settings(BaseSettings):
     postgres_password: str
     postgres_db: str
     postgres_host: str = 'localhost'
-    postgres_port: int = 5432
+    postgres_port: int
 
     @computed_field
     @property
@@ -31,6 +31,8 @@ class Settings(BaseSettings):
 @lru_cache
 def get_settings() -> Settings:
     return Settings()
+
+settings = Settings();
 
 # To use:
 # from app.settings import get_settings
