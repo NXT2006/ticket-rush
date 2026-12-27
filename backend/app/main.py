@@ -10,6 +10,7 @@ async def lifespan(app: FastAPI):
     finally:
         await engine.dispose()   # pool closes when uvicorn stops
 
+# python -m uvicorn app.main:app --reload
 app = FastAPI(lifespan=lifespan)
 app.include_router(health_router)
 
