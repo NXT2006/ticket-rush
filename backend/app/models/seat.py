@@ -20,10 +20,10 @@ class Seat(Base):
         )
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    event_id: Mapped[int] = mapped_column(ForeignKey("events.id"), index=True)
+    event_id: Mapped[int] = mapped_column(ForeignKey("events.id"))
     section: Mapped[str] = mapped_column(String(50))
     row_label: Mapped[str] = mapped_column(String(20))
-    seat_number: Mapped[str] = mapped_column(String(20))
+    seat_number: Mapped[int] = mapped_column(Integer)
     price_cents: Mapped[int] = mapped_column(Integer)
     status: Mapped[str] = mapped_column(
         SAEnum(
@@ -34,7 +34,6 @@ class Seat(Base):
             name="seat_status",
         ),
         default=SeatStatus.AVAILABLE,
-        index=True
     )
     held_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
     hold_expires_at: Mapped[datetime | None] = mapped_column(

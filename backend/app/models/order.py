@@ -28,5 +28,7 @@ class Order(Base):
     )
     total_cents: Mapped[int] = mapped_column(Integer)
     created_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True)
+        DateTime(timezone=True),
+        server_default=func.now()
+
     )
