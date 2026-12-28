@@ -1,8 +1,8 @@
 """add events seats and orders tables
 
-Revision ID: 8ce07da76455
+Revision ID: 4c434ca00831
 Revises: faa5e006e3b5
-Create Date: 2026-12-28 01:36:28.260570
+Create Date: 2026-12-28 01:56:37.568374
 
 """
 from typing import Sequence, Union
@@ -12,7 +12,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision: str = '8ce07da76455'
+revision: str = '4c434ca00831'
 down_revision: Union[str, Sequence[str], None] = 'faa5e006e3b5'
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
@@ -51,6 +51,7 @@ def upgrade() -> None:
     sa.Column('status', sa.Enum('AVAILABLE', 'HELD', 'SOLD', name='seat_status', native_enum=False, create_constraint=True, length=20), nullable=False),
     sa.Column('held_by', sa.Integer(), nullable=True),
     sa.Column('hold_expires_at', sa.DateTime(timezone=True), nullable=True),
+    sa.CheckConstraint("status != 'HELD' OR (held_by IS NOT NULL AND hold_expires_at IS NOT NULL)", name=op.f('ck_seats_held_seat_requires_holder_and_expiry')),
     sa.ForeignKeyConstraint(['event_id'], ['events.id'], name=op.f('fk_seats_event_id_events')),
     sa.ForeignKeyConstraint(['held_by'], ['users.id'], name=op.f('fk_seats_held_by_users')),
     sa.PrimaryKeyConstraint('id', name=op.f('pk_seats')),

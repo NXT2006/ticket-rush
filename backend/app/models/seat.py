@@ -1,6 +1,6 @@
 from datetime import datetime
 from enum import StrEnum
-from sqlalchemy import DateTime, Enum as SAEnum, ForeignKey, Integer, String, UniqueConstraint
+from sqlalchemy import DateTime, Enum as SAEnum, ForeignKey, Integer, String, UniqueConstraint, CheckConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 from app.base.base import Base
 
@@ -13,7 +13,11 @@ class Seat(Base):
     __tablename__ = "seats"
     __table_args__ = (
         UniqueConstraint("event_id", "section", "row_label", "seat_number"),
-    )
+        CheckConstraint(
+            "status != 'HELD' OR (held_by IS NOT NULL AND hold_expires_at IS NOT NULL)",
+            name="held_seat_requires_holder_and_expiry",
+        )
+        )
 
     id: Mapped[int] = mapped_column(primary_key=True)
     event_id: Mapped[int] = mapped_column(ForeignKey("events.id"), index=True)
