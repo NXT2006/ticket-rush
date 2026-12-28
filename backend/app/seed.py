@@ -8,7 +8,7 @@ from app.models.seat import Seat, SeatStatus
 # The event details
 EVENT_NAME = "Main Concert"
 EVENT_VENUE = "stadium"
-EVENT_STARTS_AT = datetime(2026, 6, 15, 19, 0, tzinfo=timezone.utc)
+EVENT_STARTS_AT = datetime(2028, 6, 15, 19, 0, tzinfo=timezone.utc)
 
 async def seed() -> None:
     try:
@@ -37,7 +37,7 @@ async def seed() -> None:
                 Seat(
                     event_id=event.id,
                     section=section,
-                    row_label=str(row_label)+"-",
+                    row_label=str(row_label),
                     seat_number=seat_num,
                     price_cents=5000,
                     status=SeatStatus.AVAILABLE,
