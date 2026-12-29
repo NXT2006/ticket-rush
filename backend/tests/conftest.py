@@ -7,7 +7,6 @@ import pytest
 from httpx import ASGITransport, AsyncClient
 from sqlalchemy import delete
 from datetime import datetime, timezone, timedelta
-
 from app.main import app
 from app.db import engine, SessionLocal
 from app.models import Event, Seat, User, SeatStatus
@@ -20,6 +19,10 @@ async def client():
         base_url="http://test",
     ) as ac:
         yield ac
+
+@pytest.fixture
+async def seed_data():
+    assert engine.url.database and engine.url.database.endswith("_test")
 
     async with SessionLocal() as session:
         # Delete child rows before parent rows (foreign key order)
@@ -35,7 +38,7 @@ async def client():
         event = Event(
             name="Test Event",
             venue="Test Venue",
-            start_time=datetime.now(timezone.utc) + timedelta(days=1)
+            starts_at=datetime.now(timezone.utc) + timedelta(days=1)
         )
         session.add(event)
 
